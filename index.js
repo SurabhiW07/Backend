@@ -56,3 +56,7 @@ mongoose
       error.message.replace(process.env.MONGODB, "[REDACTED]")
     );
   });
+
+  app.listen(PORT, () => {
+  console.log("Server is running in the Port", PORT);
+});
