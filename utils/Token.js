@@ -5,7 +5,7 @@ function generateToken(data){
         ...data,
 
     },
-process.env.SECRAT_KEY,
+process.env.JWT_SECRET,
 {
     expiresIn:process.env.EXPIRY,
 }

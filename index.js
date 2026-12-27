@@ -1,4 +1,7 @@
+const dns = require('dns');
+dns.setServers(['8.8.8.8', '1.1.1.1']);
 const express = require("express");
+
 const app = express();
 const mongoose = require("mongoose");
 const dotenv = require("dotenv");
@@ -23,9 +26,10 @@ app.get("/api", (req, res) => {
   res.status(200).json({ message: "Get method" });
 });
 
+
 app.use(
   session({
-    secret: "secret_key",
+    secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -46,9 +50,13 @@ mongoose
     console.log("DB connected successfull");
   })
   .catch((error) => {
-    console.log("Error in db connection");
+    console.log("Error in db connection:", error.name);
+    console.log(
+      "Error details:",
+      error.message.replace(process.env.MONGODB, "[REDACTED]")
+    );
   });
 
-app.listen(PORT, () => {
+  app.listen(PORT, () => {
   console.log("Server is running in the Port", PORT);
 });
